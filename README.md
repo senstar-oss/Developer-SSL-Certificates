@@ -41,3 +41,13 @@ If you don't have Chocolatey installed, look at their [homepage](https://chocola
 6. Call `generate-ca.bat` to generate the Certificate Authority private key and CA certificate
 7. Call `generate-cert.bat` to generate the Certificate and sign it with the CA private key
 8. Install the CA certificate using the Certificate Manager
+
+# For NGINX
+
+Add the IP for the computer hosting the server in `certificate-ext.conf` and follow the windows steps above.
+Copy the `certificate.crt` and `certificate.key` to the location that the `nginx.conf` file will look for them.
+It is easiest just to put them in the same folder.
+Also install the `ca-certificate.crt` file to Windows Machine Store on any computer that you want to securely connect from. 
+Use Microsoft Management Console (MMC).
+1. Add Certificates snap-in for local machine store.
+2. Trusted Root Certificate Authorities > Certificates > right-click > All tasks... > Import > Follow the wizard.
